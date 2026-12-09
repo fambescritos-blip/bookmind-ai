@@ -954,63 +954,6 @@
       flex-shrink: 0;
     }
 
-    .logo-inspector-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .logo-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(46, 204, 113, 0.18);
-      border: 1px solid #1E9E54;
-      color: #1B263B;
-    }
-
-    .logo-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(27, 38, 59, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 100;
-    }
-
-    .logo-modal-backdrop.open {
-      display: flex;
-    }
-
-    .logo-modal-card {
-      background: #FBF8F1;
-      border: 2px solid #1B263B;
-      border-radius: 14px;
-      max-width: 520px;
-      width: 100%;
-      padding: 1.35rem;
-      box-shadow: 6px 6px 0px #1B263B;
-    }
-
-    .logo-modal-preview {
-      background: #ECE2C6;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.65rem;
-      margin: 0.9rem 0 1.1rem;
-    }
-
     footer.app-footer a {
       color: var(--red-seal);
       font-weight: 700;
@@ -1380,53 +1323,7 @@
       <span>&copy; 2026 BOOKMIND AI · «Tinta y Pórtico». Todos los derechos reservados.</span>
       <span>Contacto: <a href="mailto:fambescritos@gmail.com">fambescritos@gmail.com</a></span>
     </div>
-
-    <div class="logo-inspector-bar">
-      <span id="assetVerificationBadge" class="logo-status-pill">Verificando logo y favicon...</span>
-      <button type="button" class="btn-secondary" style="min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.78rem;" onclick="openLogoModal()">
-        Inspeccionar / Descargar SVG
-      </button>
-    </div>
   </footer>
-
-  <!-- Modal de inspección y descarga del logotipo SVG -->
-  <div id="logoInspectorModal" class="logo-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="logoModalTitle" onclick="handleModalBackdropClick(event)">
-    <div class="logo-modal-card">
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
-        <h3 id="logoModalTitle" style="font-size: 1rem; font-weight: 800; color: #1B263B;">
-          Identidad Visual — BOOKMIND AI («Tinta y Pórtico»)
-        </h3>
-        <button type="button" class="btn-secondary" style="min-height: 34px; padding: 0.25rem 0.65rem;" onclick="closeLogoModal()">
-          Cerrar
-        </button>
-      </div>
-
-      <div class="logo-modal-preview">
-        <svg class="bookmind-emblem" viewBox="0 0 64 64" width="96" height="96" role="img" aria-label="Vista ampliada del logotipo BOOKMIND AI" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="60" height="60" rx="14" fill="#FBF8F1" stroke="#1B263B" stroke-width="3" />
-          <path d="M14 24 L32 11 L50 24" fill="none" stroke="#1B263B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M18 24 V49 M46 24 V49" stroke="#1B263B" stroke-width="3" stroke-linecap="round" />
-          <path d="M21 47 C21 36 27 34 32 37 C37 34 43 36 43 47 C38 45 34 46 32 48 C30 46 26 45 21 47 Z" fill="#FBF8F1" stroke="#1B263B" stroke-width="2.2" stroke-linejoin="round" />
-          <path d="M32 37 V48" stroke="#C58B2A" stroke-width="2" />
-          <path d="M41 15 L51 25 L45 29 L39 23 Z" fill="#C58B2A" stroke="#1B263B" stroke-width="1.8" stroke-linejoin="round" />
-          <path d="M39 29 L35 34" stroke="#C58B2A" stroke-width="2.2" stroke-linecap="round" />
-        </svg>
-        <div style="text-align: center;">
-          <div style="font-weight: 800; font-size: 1rem; color: #1B263B;">BOOKMIND AI · TINTA Y PÓRTICO</div>
-          <div id="modalAssetReport" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem;"></div>
-        </div>
-      </div>
-
-      <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; justify-content: flex-end;">
-        <button type="button" class="btn-secondary" onclick="verifyLogoAndFavicon()">
-          Reverificar Estado
-        </button>
-        <button type="button" class="btn-primary" style="width: auto; min-height: 40px; padding: 0.55rem 1rem; font-size: 0.84rem;" onclick="downloadLogoSvg()">
-          Descargar Logo (.SVG)
-        </button>
-      </div>
-    </div>
-  </div>
 
   <script>
     const IMAGE_SIZES = [
@@ -2189,88 +2086,6 @@ Instrucciones de ejecución del sistema BOOKMIND AI:
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function getBookmindLogoSvgMarkup() {
-      return [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">',
-        '  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FBF8F1" stroke="#1B263B" stroke-width="3" />',
-        '  <path d="M14 24 L32 11 L50 24" fill="none" stroke="#1B263B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />',
-        '  <path d="M18 24 V49 M46 24 V49" stroke="#1B263B" stroke-width="3" stroke-linecap="round" />',
-        '  <path d="M21 47 C21 36 27 34 32 37 C37 34 43 36 43 47 C38 45 34 46 32 48 C30 46 26 45 21 47 Z" fill="#FBF8F1" stroke="#1B263B" stroke-width="2.2" stroke-linejoin="round" />',
-        '  <path d="M32 37 V48" stroke="#C58B2A" stroke-width="2" />',
-        '  <path d="M41 15 L51 25 L45 29 L39 23 Z" fill="#C58B2A" stroke="#1B263B" stroke-width="1.8" stroke-linejoin="round" />',
-        '  <path d="M39 29 L35 34" stroke="#C58B2A" stroke-width="2.2" stroke-linecap="round" />',
-        '</svg>'
-      ].join("\n");
-    }
-
-    function syncSvgFavicon() {
-      const svgMarkup = getBookmindLogoSvgMarkup().replace(/\s+/g, " ").trim();
-      const encodedUri = "data:image/svg+xml," + encodeURIComponent(svgMarkup);
-      const iconLink = document.getElementById("dynamicFavicon");
-      const appleLink = document.getElementById("appleTouchFavicon");
-      if (iconLink) iconLink.setAttribute("href", encodedUri);
-      if (appleLink) appleLink.setAttribute("href", encodedUri);
-      return Boolean(iconLink && iconLink.getAttribute("href").startsWith("data:image/svg+xml,"));
-    }
-
-    function verifyLogoAndFavicon() {
-      const faviconReady = syncSvgFavicon();
-      const svgs = Array.from(document.querySelectorAll("svg.bookmind-emblem"));
-      const activeLogos = svgs.filter(svg => {
-        const rect = svg.getBoundingClientRect();
-        return rect.width > 0 && rect.height > 0;
-      });
-
-      const badge = document.getElementById("assetVerificationBadge");
-      const modalReport = document.getElementById("modalAssetReport");
-
-      if (faviconReady && activeLogos.length >= 2) {
-        if (badge) {
-          badge.textContent = `Logo SVG (${activeLogos.length} vistas) y Favicon activos`;
-          badge.style.background = "rgba(46, 204, 113, 0.18)";
-          badge.style.borderColor = "#1E9E54";
-        }
-        if (modalReport) {
-          modalReport.textContent = `Estado verificado: Favicon SVG URI activo y ${activeLogos.length} instancias del logotipo renderizadas en el DOM.`;
-        }
-      } else {
-        if (badge) {
-          badge.textContent = "Revisar renderizado de logo/favicon";
-          badge.style.background = "rgba(255, 160, 80, 0.25)";
-          badge.style.borderColor = "#D97724";
-        }
-        if (modalReport) {
-          modalReport.textContent = `Favicon listo: ${faviconReady ? "Sí" : "No"} · Logos visibles: ${activeLogos.length}.`;
-        }
-      }
-    }
-
-    function downloadLogoSvg() {
-      const markup = getBookmindLogoSvgMarkup();
-      const blob = new Blob([markup], { type: "image/svg+xml;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "bookmind-ai-tinta-y-portico-logo.svg";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function openLogoModal() {
-      verifyLogoAndFavicon();
-      document.getElementById("logoInspectorModal").classList.add("open");
-    }
-
-    function closeLogoModal() {
-      document.getElementById("logoInspectorModal").classList.remove("open");
-    }
-
-    function handleModalBackdropClick(event) {
-      if (event.target && event.target.id === "logoInspectorModal") {
-        closeLogoModal();
-      }
-    }
-
     // Initialization
     (function init() {
       const totalCommands = COMMAND_CATEGORIES.reduce((acc, c) => acc + c.commands.length, 0);
@@ -2283,8 +2098,6 @@ Instrucciones de ejecución del sistema BOOKMIND AI:
       renderDocsSizesTable();
       renderDocumentation();
       handleCommandChange();
-      verifyLogoAndFavicon();
-      window.addEventListener("resize", verifyLogoAndFavicon);
     })();
   </script>
 </body>
